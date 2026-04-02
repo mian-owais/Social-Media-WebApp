@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sceneroi - Social Media</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toastContainer"></div>
+
+  <div id="app">
+    <!-- Login/Register Page -->
+    <div id="authPage" class="page active">
+      <div class="auth-container">
+        <div class="auth-form">
+          <div class="brand-logo">
+            <i class="fas fa-camera"></i>
+            <h1>Sceneroi</h1>
+          </div>
+
+          <div class="form-tabs">
+            <button class="tab-btn active" data-tab="login">Login</button>
+            <button class="tab-btn" data-tab="register">Register</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="tab-content active">
+            <div class="form-group">
+              <label for="loginEmail">Email Address</label>
+              <input type="email" id="loginEmail" placeholder="your@email.com" required aria-label="Email Address" />
+            </div>
+            <div class="form-group">
+              <label for="loginPassword">Password</label>
+              <input type="password" id="loginPassword" placeholder="Enter your password" required aria-label="Password" />
+            </div>
+            <button type="submit" class="btn-primary">Login</button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="tab-content">
+            <div class="form-group">
+              <label for="registerUsername">Username</label>
+              <input type="text" id="registerUsername" placeholder="your_username" required aria-label="Username" />
+            </div>
+            <div class="form-group">
+              <label for="registerEmail">Email Address</label>
+              <input type="email" id="registerEmail" placeholder="your@email.com" required aria-label="Email Address" />
+            </div>
+            <div class="form-group">
+              <label for="registerPassword">Password</label>
+              <input type="password" id="registerPassword" placeholder="At least 6 characters" required aria-label="Password" />
+            </div>
+            <button type="submit" class="btn-primary">Register</button>
+          </form>
+
+          <div id="authMessage" class="message"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="page">
+      <!-- Mobile Header -->
+      <header class="mobile-header">
+        <div class="header-left">
+          <i class="fas fa-camera"></i>
+          <span>Sceneroi</span>
+        </div>
+        <div class="header-center">
+          <input type="text" id="searchInput" placeholder="Search users..." class="search-box" />
+        </div>
+        <div class="header-right">
+          <button id="notiBtn" class="icon-btn">
+            <i class="fas fa-bell"></i>
+            <span class="badge">0</span>
+          </button>
+          <button id="menuBtn" class="icon-btn">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Navigation Sidebar -->
+      <aside class="sidebar">
+        <nav class="nav-menu">
+          <a href="#" class="nav-link active" data-nav="feed">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+          </a>
+          <a href="#" class="nav-link" data-nav="explore">
+            <i class="fas fa-compass"></i>
+            <span>Explore</span>
+          </a>
+          <a href="#" class="nav-link" data-nav="profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+          </a>
+          <a href="#" class="nav-link" data-nav="messages">
+            <i class="fas fa-envelope"></i>
+            <span>Messages</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="logoutBtn" class="nav-link">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Feed -->
+      <main class="main-content">
+        <!-- Feed Page -->
+        <section id="feedPage" class="view active">
+          <!-- Create Post -->
+          <div class="create-post-section">
+            <div class="create-post-card">
+              <div class="user-info-mini">
+                <img id="userProfileMini" src="" alt="Profile" class="profile-pic-mini" />
+              </div>
+              <input
+                type="text"
+                id="postCaptionInput"
+                placeholder="What's on your mind?"
+                class="post-input"
+              />
+              <button id="openPostModal" class="btn-secondary">
+                <i class="fas fa-image"></i> Post
+              </button>
+            </div>
+          </div>
+
+          <!-- Posts Feed -->
+          <div id="postsFeed" class="posts-feed">
+            <!-- Posts will be loaded here -->
+          </div>
+        </section>
+
+        <!-- Explore Page -->
+        <section id="explorePage" class="view">
+          <div class="explore-header">
+            <h2>Explore</h2>
+          </div>
+          <div id="exploreUsers" class="users-grid">
+            <!-- Users will be loaded here -->
+          </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profilePage" class="view">
+          <!-- Profile content -->
+        </section>
+
+        <!-- Messages Page -->
+        <section id="messagesPage" class="view">
+          <div class="messages-container">
+            <!-- Conversations List -->
+            <div class="conversations-list">
+              <div class="conversations-header">
+                <h2>Messages</h2>
+                <input type="text" id="conversationSearch" placeholder="Search conversations..." class="search-box" />
+              </div>
+              <div id="conversationsList" class="conversations-items">
+                <!-- Conversations will be loaded here -->
+              </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-window">
+              <div id="chatContent" style="display: none; display: flex; flex-direction: column; height: 100%;">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                  <img id="chatUserAvatar" src="" alt="User" class="chat-user-avatar" />
+                  <h3 id="chatUserName">Select a conversation</h3>
+                </div>
+
+                <!-- Messages Display -->
+                <div id="chatMessages" class="chat-messages">
+                  <!-- Messages will be loaded here -->
+                </div>
+
+                <!-- Message Input -->
+                <form id="messageForm" class="message-input-form">
+                  <input type="text" id="messageInput" placeholder="Type your message..." required />
+                  <button type="submit" class="btn-small"><i class="fas fa-paper-plane"></i></button>
+                </form>
+              </div>
+
+              <div id="emptyChat" class="empty-state">
+                <i class="fas fa-comments"></i>
+                <p>Select a conversation to start messaging</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Post Modal -->
+    <div id="postModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Create New Post</h2>
+        <form id="createPostForm">
+          <div class="form-group">
+            <label>Upload Image <span style="color: var(--primary-color);">*</span></label>
+            <fieldset class="upload-options">
+              <legend style="display: none;">Image source</legend>
+              <div class="upload-method">
+                <label for="postImageFile" class="upload-label">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <span>Choose from device</span>
+                </label>
+                <input type="file" id="postImageFile" accept="image/*" aria-label="Upload image file" />
+              </div>
+              <div class="upload-divider">
+                <span>or</span>
+              </div>
+              <div class="upload-method">
+                <input type="text" id="postImageInput" placeholder="Paste image URL here..." aria-label="Enter image URL" />
+              </div>
+            </fieldset>
+            <div class="image-preview">
+              <img id="imagePreview" src="" alt="Image preview" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="postCaptionTextarea">Caption <span style="color: var(--primary-color);">*</span></label>
+            <textarea
+              id="postCaptionTextarea"
+              placeholder="Write a caption... (max 2200 characters)"
+              maxlength="2200"
+              rows="4"
+              required
+              aria-label="Post caption"
+              aria-describedby="charCount"
+            ></textarea>
+            <span class="char-count" id="charCountContainer"><span id="charCount">0</span>/2200 characters</span>
+          </div>
+          <button type="submit" class="btn-primary">Share Post</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>User Profile</h2>
+        <div id="profileContent">
+          <!-- Profile content will be loaded here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div id="editProfileModal" class="modal">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h2>Edit Profile</h2>
+        <form id="editProfileForm">
+          <div class="form-group">
+            <label>Profile Picture <span style="color: var(--primary-color);">*</span></label>
+            <fieldset class="upload-options">
+              <legend style="display: none;">Profile picture source</legend>
+              <div class="upload-method">
+                <label for="editProfilePictureFile" class="upload-label">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <span>Choose from device</span>
+                </label>
+                <input type="file" id="editProfilePictureFile" accept="image/*" aria-label="Upload profile picture" />
+              </div>
+              <div class="upload-divider">
+                <span>or</span>
+              </div>
+              <div class="upload-method">
+                <input type="text" id="editProfilePictureUrl" placeholder="Paste image URL here..." aria-label="Enter profile picture URL" />
+              </div>
+            </fieldset>
+            <div class="profile-preview">
+              <img id="editProfilePreview" src="" alt="Profile preview" style="display: none; width: 100px; height: 100px; border-radius: 50%; margin-top: 12px; object-fit: cover;" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="editBio">Bio</label>
+            <textarea
+              id="editBio"
+              placeholder="Write your bio... (max 150 characters)"
+              maxlength="150"
+              rows="3"
+              aria-label="Bio"
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="commentsModal" class="modal">
+      <div class="modal-content comments-modal">
+        <button class="modal-close">&times;</button>
+        <div class="comments-container">
+          <div id="commentsList" class="comments-list">
+            <!-- Comments will be loaded here -->
+          </div>
+          <form id="addCommentForm" class="add-comment-form">
+            <input type="text" id="commentInput" placeholder="Add a comment..." required />
+            <button type="submit" class="btn-small">Post</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
